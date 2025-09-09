@@ -1,0 +1,77 @@
+MULTI LAYER
+enable
+conf t
+vlan 100
+vlan 200
+vlan 300
+exit
+int f0/23
+sw trun allowe vlan 100
+int g0/1
+sw trun allowe vlan 200
+int g0/2
+sw trun allo vlan 300
+exit
+int vlan 100
+ip add 10.10.0.1 255.255.255.252
+int vlan 200
+ip add 192.168.56.1 255.255.255.0
+int vlan 300
+ip add 172.10.10.1 255.255.240.0
+ip routing
+do wr
+
+---
+
+SW 2
+enable
+conf t
+vlan 100
+vlan 200
+vlan 300
+exit
+int f0/1
+sw mode acc
+sw acc vlan 100
+int f0/2
+sw mode acc
+sw acc vlan 200
+int f0/3
+sw mode acc
+sw acc vlan 300
+int f0/24
+sw mode trunk
+sw trunk native vlan 200,300
+
+int f0/23
+sw mode trunk
+sw trunk allowe vlan 100
+
+int g0/1
+sw mode trunk
+sw trunk allorw vlan 200
+
+int g0/2
+sw mode trunk
+sw mode trunk allo vlan 300
+do wr
+
+---
+
+SW 1
+enable
+conf t
+vlan 100
+vlan 200
+vlan 300
+exit
+int f0/1
+sw mode acc
+sw acc vlan 200
+int f0/2
+sw mode acc
+sw acc vlan 300
+int f0/24
+sw mode trunk
+sw trunk native vlan 200
+do wr

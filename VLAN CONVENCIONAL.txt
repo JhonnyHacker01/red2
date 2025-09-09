@@ -1,0 +1,62 @@
+26/08/2025 
+CLASE 1 SEMANA 1
+VLAN CONVENCIONAL
+
+Switch 1 (izquierdo)
+vlan 10
+name SISTEMAS
+vlan 20
+name CIVIL
+exit
+interface f0/1
+switchport mode access
+switchport access vlan 10
+
+interface f0/2
+switchport mode access
+switchport access vlan 20
+
+interface f0/3
+switchport mode access
+switchport access vlan 10
+
+interface f0/4
+switchport mode access
+switchport access vlan 20
+
+interface f0/24
+switchport mode trunk
+
+do wr
+
+________________________
+Switch 2 (derecho)
+
+vlan 10
+name SISTEMAS
+vlan 20
+name CIVIL
+exit
+
+interface f0/1
+switchport mode access
+switchport access vlan 10
+
+interface f0/2
+switchport mode access
+switchport access vlan 20
+
+interface f0/3
+switchport mode access
+switchport access vlan 10
+
+interface f0/4
+switchport mode access
+switchport access vlan 20
+
+interface f0/24
+switchport mode trunk
+
+do wr
+
+show vlan brief

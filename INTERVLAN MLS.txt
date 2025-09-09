@@ -1,0 +1,131 @@
+________________________________
+1941 ROUTER
+CODE CLI
+enable
+conf t
+int g0/1
+ip add 200.0.0.2 255.255.255.252
+no shut
+ipv6 add 2021:ABCD:ABCD:200::/112
+exit
+ip route 0.0.0.0 0.0.0.0 200.0.0.1
+ipv6 unicast-routing
+ipv6 route ::/0 2021:ABCD:ABCD:200::1
+int g0/0
+ip add 205.0.0.2 255.255.255.252
+no shut
+
+____________________________
+MLS  MULTI LAYER 3650 24PS
+enable
+conf t
+VLAN 10
+NAME SISTEMAS
+VLAN 20
+NAME OBSTETRICIA
+exit
+int g1/0/2
+sw mode trunk
+sw trunk allowed vlan 10,20
+int g1/0/3
+sw mode trunk
+sw trunk allowed vlan 10,20
+exit
+int vlan 10
+ip add 192.168.10.1 255.255.255.0
+ipv6 add 2021:ABCD:ABCD:10::1/64
+int vlan 20
+ip add 192.168.20.1 255.255.255.0
+ipv6 add 2021:ABCD:ABCD:20::1/64
+no shut
+ip routing
+ipv6 uni
+ipv6 unicast-routing 
+int g1/0/1
+no switchport 
+ip add 200.0.0.1 255.255.255.252
+ipv6 add 2021:ABCD:ABCD:200::1/112
+
+enable 
+conf t
+ip route 0.0.0.0 0.0.0.0 200.0.0.2
+ipv6 route ::/0 2021:ABCD:ABCD:200::2
+do wr
+
+__________________________
+SWA 2960 SWITCH
+
+enable
+conf t
+VLAN 10
+NAME SISTEMAS
+VLAN 20
+NAME OBSTETRICIA
+exit
+int range f0/4-9
+switchport mode access 
+switchport access vlan 10
+int range f0/11-18
+switchport mode access 
+switchport access vlan 20
+exit
+int f0/1
+switchport mode trunk 
+switchport trunk allowed vlan 10,20
+do wr
+exit
+enable password CISCO
+line vty 0 4
+password CISCO
+LOGIN
+do wr
+________________________
+SWB 2960 SWITCH
+enable 
+conf t
+VLAN 10
+NAME SISTEMAS
+VLAN 20
+NAME OBSTETRICIA
+EXIT
+INT RANGE F0/6-9
+switchport mode access 
+switchport access vlan 10
+int range f0/10-24
+switchport mode access 
+switchport access vlan 20
+exit
+int f0/1
+switchport mode trunk 
+switchport trunk allowed vlan 10,20
+exit 
+do wr
+
+
+
+______________________________
+PCS VLAN 10
+IPV4 STATIC
+192.168.10.2
+255.255.255.0
+192.168.10.1
+DNS 205.0.0.1
+
+IPV6 AUTOMATIC
+
+
+PCS VLAN 20
+IPV4 STATIC
+192.168.20.2
+255.255.255.0
+192.168.20.1
+DNS 205.0.0.1
+
+
+SERVER-PT CONEXION 1941 ROUTER
+IPV4 STATIC
+205.0.0.1
+255.255.255.252
+205.0.0.2
+
+IPV6 AUTOMATIC

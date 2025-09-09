@@ -1,0 +1,75 @@
+Configuración en el Switch Núcleo (3560)
+
+vlan 200
+name SISTEMAS
+vlan 300
+name CIVIL
+exit
+
+interface vlan 200
+ip address 172.10.10.1 255.255.255.0
+no shutdown
+
+interface vlan 300
+ip address 192.168.56.1 255.255.240.0
+no shutdown
+
+ip routing
+
+Configurar enlaces troncales (hacia los switches 2960)
+interface g0/1
+switchport mode trunk
+switchport trunk allowed vlan 200,300
+no shutdown
+
+interface g0/2
+switchport mode trunk
+switchport trunk allowed vlan 200,300
+no shutdown
+
+Puertos de acceso para PCs
+interface f0/1
+switchport mode access
+switchport access vlan 200
+no shutdown
+
+interface f0/2
+switchport mode access
+switchport access vlan 300
+no shutdown
+
+do wr
+
+___________________________
+Configuración en los Switches de Acceso (2960)
+
+vlan 200
+name SISTEMAS
+vlan 300
+name CIVIL
+exit
+
+interface g0/1
+switchport mode trunk
+switchport trunk allowed vlan 200,300
+no shutdown
+
+interface g0/2
+switchport mode trunk
+switchport trunk allowed vlan 200,300
+no shutdown
+
+interface f0/1
+switchport mode access
+switchport access vlan 200
+no shutdown
+
+interface f0/2
+switchport mode access
+switchport access vlan 300
+no shutdown
+
+do wr
+
+
+
